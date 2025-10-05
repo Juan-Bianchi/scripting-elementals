@@ -1,0 +1,23 @@
+arr[n] = "valor"
+
+idx  valor
+0    val1
+1    val2
+2    val3
+
+idx 	valor
+rojo	red
+verde	green
+azul	blue
+
+arr["azul"] == "blue"
+
+
+PALABRAS=`awk '{
+  for( i = 1; i <= NF; i++ )
+    palabras[ $i ]++
+}
+END {
+  for ( pal in palabras )
+    print palabras[pal],pal
+}' palabras.txt | sort -n`
