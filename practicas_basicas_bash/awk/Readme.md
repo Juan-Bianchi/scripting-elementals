@@ -57,3 +57,44 @@ awk -F";" '{ print $0 >> $4".txt" }'
 - `\n` - UNIX
 - `\r` - MAX
 - `\r\n` - DOS
+
+## Arrays Asociativos en AWK
+
+Los arrays en AWK pueden usar índices numéricos o cadenas de texto (arrays asociativos).
+
+### Sintaxis Básica
+```awk
+arr[n] = "valor"
+```
+
+### Ejemplo con índices numéricos
+```
+idx  valor
+0    val1
+1    val2
+2    val3
+```
+
+### Ejemplo con índices asociativos
+```
+idx 	valor
+rojo	red
+verde	green
+azul	blue
+```
+
+Acceso: `arr["azul"] == "blue"`
+
+### Ejemplo Práctico: Contador de Palabras
+```bash
+PALABRAS=`awk '{
+  for( i = 1; i <= NF; i++ )
+    palabras[ $i ]++
+}
+END {
+  for ( pal in palabras )
+    print palabras[pal],pal
+}' palabras.txt | sort -n`
+```
+
+Este script cuenta la frecuencia de cada palabra en el archivo y la ordena por número de apariciones.
